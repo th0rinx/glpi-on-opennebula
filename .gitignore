@@ -1,0 +1,8 @@
+# logs y temporales
+*.log
+*.tmp
+
+# secretos locales (nunca commitear)
+secrets/
+*.secret
+*db-pass*

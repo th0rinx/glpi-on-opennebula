@@ -1,0 +1,6 @@
+#!/bin/sh
+# Hook de one-context: fuerza DNS publicos en cada boot/recontextualizacion.
+# Motivo: si la VM se creo antes de que la vnet tuviera DNS= configurado, su
+# contexto queda con un ETH0_DNS viejo congelado (apuntando al dnsmasq de la
+# vnet, que puede no responder tras un suspend/restore del host).
+printf "nameserver 1.1.1.1\nnameserver 8.8.8.8\n" > /etc/resolv.conf
